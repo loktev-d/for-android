@@ -35,7 +35,8 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - uses: android-actions/setup-android@v3
+      # the Android SDK is preinstalled on ubuntu-latest ($ANDROID_HOME);
+      # AGP downloads missing platforms itself
 
       - uses: gradle/actions/setup-gradle@v4
 
