@@ -63,11 +63,11 @@ android {
     namespace = "chat.stoat"
 
     defaultConfig {
-        applicationId = "chat.revolt"
+        applicationId = "dev.flant.zz.stoyak"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 2000002
-        versionName = "2.0.2"
+        versionCode = 20000021 // upstream 2000002 * 10 + zz revision
+        versionName = "2.0.2-zz.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -75,8 +75,22 @@ android {
         }
     }
 
+    // zz: release APKs are signed in CI with our own key (GitHub secrets)
+    val zzKeystore = System.getenv("ZZ_KEYSTORE_FILE")
+    signingConfigs {
+        if (zzKeystore != null) {
+            create("zz") {
+                storeFile = file(zzKeystore)
+                storePassword = System.getenv("ZZ_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("ZZ_KEY_ALIAS")
+                keyPassword = System.getenv("ZZ_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (zzKeystore != null) signingConfig = signingConfigs.getByName("zz")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(

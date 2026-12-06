@@ -59,10 +59,8 @@ class AppEntrypointViewModel(
         viewModelScope.launch {
             Logger.withTag("AppEntrypoint").d("Hydrating Experiments from KV")
             Experiments.hydrateWithKv()
-            Logger.withTag("AppEntrypoint").d("Performing health check")
-            doHealthCheck()
-            Logger.withTag("AppEntrypoint").d("Performing update geo state")
-            updateGeoState()
+            // zz: no health check / geo query against revolt.chat - they describe
+            // the official instance, not ours
         }
     }
 
