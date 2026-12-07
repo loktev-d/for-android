@@ -66,8 +66,8 @@ android {
         applicationId = "dev.flant.zz.stoyak"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 20000021 // upstream 2000002 * 10 + zz revision
-        versionName = "2.0.2-zz.1"
+        versionCode = 20000022 // upstream 2000002 * 10 + zz revision
+        versionName = "2.0.2-zz.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
